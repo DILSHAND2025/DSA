@@ -1,24 +1,38 @@
 class Solution {
-    public List<List<Integer>> combinationSum(int[] candidates, int target) {
-        List<List<Integer>> res = new ArrayList<>();
+        public List<List<Integer>> combinationSum(int[] candidates, int target) {
 
-        makeCombination(candidates, target, 0, new ArrayList<>(), 0, res);
-        return res;        
+        List<List<Integer>> res = new ArrayList<>();
+        List<Integer> curr = new ArrayList<>();
+
+        Arrays.sort(candidates);
+
+        solve(candidates, target, 0, curr, res);
+
+        return res;
     }
 
-    private void makeCombination(int[] candidates, int target, int idx, List<Integer> comb, int total, List<List<Integer>> res) {
-        if (total == target) {
-            res.add(new ArrayList<>(comb));
+    private void solve(int[] arr, int target, int i,
+                       List<Integer> curr, List<List<Integer>> res) {
+
+        // Target reached
+        if(target == 0) {
+            res.add(new ArrayList<>(curr));
             return;
         }
 
-        if (total > target || idx >= candidates.length) {
-            return;
-        }
+        for(int j = i; j < arr.length; j++) {
 
-        comb.add(candidates[idx]);
-        makeCombination(candidates, target, idx, comb, total + candidates[idx], res);
-        comb.remove(comb.size() - 1);
-        makeCombination(candidates, target, idx + 1, comb, total, res);
-    }    
+            if(arr[j] > target)
+                break;
+
+            // Include
+            curr.add(arr[j]);
+
+            // Same element can be used again
+            solve(arr, target - arr[j], j, curr, res);
+
+            // Backtrack
+            curr.remove(curr.size() - 1);
+        }
+    }
 }
